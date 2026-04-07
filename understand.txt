@@ -1,0 +1,18 @@
+now in the conditional chains we used pydantic object why?
+earlier we were trying normal strparsers ie. llm gives output ie. positive or negative as written by us
+in the description but wht is the guarantee LLM will give pos or neg as output it may give sum like
+'this is positive' or 'Balanced' 
+so to solve this we used pydantic output parsers we created such a parser using litterals so that
+output will be from what litterals we have given
+
+branchchain syntax is 
+branch_chain = RunnableBranch(
+    (condition1, chain1),
+    (condition2, chain2),
+    default chain
+)
+
+now in default chain we were earlier putting just out lambda function but as syntax says we cant have
+a function there we need a chain there so we converted this lambda function to RunnableLambda function
+so we can execute it as a chain (to be studied later....) getting some syntax errors maybe due to 
+Ollama use
